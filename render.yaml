@@ -12,6 +12,10 @@ services:
           property: connectionString
       - key: SECRET_KEY
         generateValue: true  # Render genera una clave secreta al azar
+      - key: ADMIN_USUARIO
+        value: duenio
+      - key: ADMIN_PASSWORD
+        sync: false  # Render te la pide al crear el servicio; no queda en el repo
 
 databases:
   - name: turnos-db

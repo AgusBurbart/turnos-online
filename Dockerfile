@@ -10,5 +10,5 @@ COPY . .
 ENV PORT=8000
 EXPOSE 8000
 
-# Al arrancar carga los servicios de ejemplo (solo si la base está vacía) y levanta la API.
-CMD ["sh", "-c", "python -m scripts.datos_ejemplo && uvicorn app.main:app --host 0.0.0.0 --port ${PORT}"]
+# Al arrancar prepara la base (servicios de ejemplo y usuario del dueño) y levanta la API.
+CMD ["sh", "-c", "python -m scripts.preparar && uvicorn app.main:app --host 0.0.0.0 --port ${PORT}"]
