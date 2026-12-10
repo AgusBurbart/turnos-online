@@ -21,7 +21,7 @@ ZONA_HORARIA = ZoneInfo(os.getenv("ZONA_HORARIA", "America/Argentina/Buenos_Aire
 
 # --- Login del dueño (JWT) ---
 # En producción SECRET_KEY TIENE que venir de una variable de entorno.
-SECRET_KEY = os.getenv("SECRET_KEY", "clave-solo-para-desarrollo")
+SECRET_KEY = os.getenv("SECRET_KEY", "clave-solo-para-desarrollo-cambiar-en-produccion")
 ALGORITMO_JWT = "HS256"
 MINUTOS_VALIDEZ_TOKEN = int(os.getenv("MINUTOS_VALIDEZ_TOKEN", "480"))  # 8 horas
 
