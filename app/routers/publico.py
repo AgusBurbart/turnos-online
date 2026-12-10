@@ -14,6 +14,14 @@ from app.disponibilidad import horarios_libres
 
 router = APIRouter(tags=["clientes"])
 
+# Letras y números fáciles de dictar por teléfono: sin 0/O ni 1/I/L.
+ALFABETO_CODIGO = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"
+
+
+def nuevo_codigo() -> str:
+    return "".join(secrets.choice(ALFABETO_CODIGO) for _ in range(6))
+
+
 Db = Annotated[Session, Depends(get_db)]
 Ahora = Annotated[datetime, Depends(config.ahora)]
 
@@ -50,6 +58,17 @@ def libres_para(db: Session, servicio: models.Servicio, fecha: date, ahora: date
     )
 
 
+@router.get("/info", response_model=schemas.InfoNegocio)
+def info_del_negocio():
+    """Nombre y horario, para mostrar en la página."""
+    return schemas.InfoNegocio(
+        nombre=config.NOMBRE_NEGOCIO,
+        hora_apertura=config.HORA_APERTURA,
+        hora_cierre=config.HORA_CIERRE,
+        dias_laborales=sorted(config.DIAS_LABORALES),
+    )
+
+
 @router.get("/servicios", response_model=list[schemas.Servicio])
 def listar_servicios(db: Db):
     consulta = select(models.Servicio).where(models.Servicio.activo.is_(True)).order_by(models.Servicio.id)
@@ -78,7 +97,7 @@ def reservar_turno(datos: schemas.TurnoCrear, db: Db, ahora: Ahora):
         cliente_telefono=datos.cliente_telefono,
         inicio=inicio,
         fin=inicio + timedelta(minutes=servicio.duracion_minutos),
-        codigo=secrets.token_urlsafe(6),
+        codigo=nuevo_codigo(),
     )
     db.add(turno)
     db.commit()
@@ -88,6 +107,7 @@ def reservar_turno(datos: schemas.TurnoCrear, db: Db, ahora: Ahora):
 
 @router.delete("/turnos/{codigo}", status_code=204)
 def cancelar_turno(codigo: str, db: Db, ahora: Ahora):
+    codigo = codigo.strip().upper()
     turno = db.scalars(select(models.Turno).where(models.Turno.codigo == codigo)).first()
     if turno is None or turno.cancelado:
         raise HTTPException(status_code=404, detail="Turno no encontrado")

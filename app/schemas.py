@@ -2,6 +2,16 @@ from datetime import datetime
 
 from pydantic import BaseModel, ConfigDict, Field
 
+# ---------- Negocio ----------
+
+
+class InfoNegocio(BaseModel):
+    nombre: str
+    hora_apertura: int
+    hora_cierre: int
+    dias_laborales: list[int]
+
+
 # ---------- Servicios ----------
 
 

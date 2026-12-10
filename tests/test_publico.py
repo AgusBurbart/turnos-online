@@ -29,7 +29,8 @@ def test_reservar_turno(client, corte):
     datos = respuesta.json()
     assert datos["fin"] == f"{LUNES}T10:30:00"
     assert datos["servicio"]["nombre"] == "Corte de pelo"
-    assert len(datos["codigo"]) >= 6
+    assert len(datos["codigo"]) == 6
+    assert datos["codigo"].isalnum() and datos["codigo"].isupper()
 
 
 def test_el_horario_reservado_deja_de_estar_libre(client, corte):
@@ -61,7 +62,8 @@ def test_telefono_invalido(client, corte):
 
 def test_cancelar_libera_el_horario(client, corte):
     codigo = reservar(client, corte.id, f"{LUNES}T10:00:00").json()["codigo"]
-    assert client.delete(f"/turnos/{codigo}").status_code == 204
+    # Acepta el código escrito en minúsculas
+    assert client.delete(f"/turnos/{codigo.lower()}").status_code == 204
 
     horarios = client.get("/disponibilidad", params={"fecha": LUNES, "servicio_id": corte.id}).json()
     assert f"{LUNES}T10:00:00" in horarios
