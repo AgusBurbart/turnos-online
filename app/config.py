@@ -10,6 +10,9 @@ from zoneinfo import ZoneInfo
 # --- Base de datos ---
 DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./turnos.db")
 
+# --- Datos del negocio ---
+NOMBRE_NEGOCIO = os.getenv("NOMBRE_NEGOCIO", "Peluquería Centro")
+
 # --- Horario del negocio ---
 HORA_APERTURA = int(os.getenv("HORA_APERTURA", "9"))  # 9:00
 HORA_CIERRE = int(os.getenv("HORA_CIERRE", "18"))  # 18:00

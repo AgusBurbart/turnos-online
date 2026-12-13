@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reservá tu turno</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%2316352b%27/%3E%3Crect x=%276%27 y=%2722%27 width=%2720%27 height=%274%27 fill=%27%23a8341e%27/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body>
+  <header class="encabezado">
+    <div class="contenedor">
+      <h1 id="nombre-negocio">Reservá tu turno</h1>
+      <p id="horario-negocio"></p>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <div id="reserva">
+      <section class="paso" id="paso-servicio" aria-labelledby="titulo-servicio">
+        <h2 id="titulo-servicio"><span class="numero">1</span> Elegí el servicio</h2>
+        <fieldset class="servicios" id="lista-servicios">
+          <legend class="solo-lector">Servicio</legend>
+          <p class="vacio">Cargando servicios…</p>
+        </fieldset>
+      </section>
+
+      <section class="paso" id="paso-dia" aria-labelledby="titulo-dia" aria-disabled="true">
+        <h2 id="titulo-dia"><span class="numero">2</span> Elegí el día</h2>
+        <div class="dias" id="lista-dias" role="group" aria-label="Próximos días"></div>
+      </section>
+
+      <section class="paso" id="paso-horario" aria-labelledby="titulo-horario" aria-disabled="true">
+        <h2 id="titulo-horario"><span class="numero">3</span> Elegí el horario</h2>
+        <div id="lista-horarios" aria-live="polite">
+          <p class="ayuda">Primero elegí el servicio y el día.</p>
+        </div>
+      </section>
+
+      <section class="paso" id="paso-datos" aria-labelledby="titulo-datos" aria-disabled="true">
+        <h2 id="titulo-datos"><span class="numero">4</span> Tus datos</h2>
+        <form id="form-reserva" novalidate>
+          <p class="resumen" id="resumen" hidden></p>
+          <div class="campo">
+            <label for="nombre">Nombre y apellido</label>
+            <input id="nombre" name="nombre" autocomplete="name" required minlength="3" maxlength="80">
+          </div>
+          <div class="campo">
+            <label for="telefono">Teléfono</label>
+            <input id="telefono" name="telefono" type="tel" inputmode="numeric" autocomplete="tel"
+                   required pattern="\d{8,15}" aria-describedby="ayuda-telefono">
+            <small id="ayuda-telefono">Solo números, con característica. Ej: 3755123456</small>
+          </div>
+          <button class="boton" type="submit" id="boton-reservar" disabled>Reservar turno</button>
+          <p class="mensaje error" id="error-reserva" role="alert" hidden></p>
+        </form>
+      </section>
+    </div>
+
+    <section id="confirmacion" class="confirmacion" hidden tabindex="-1" aria-labelledby="titulo-confirmacion">
+      <h2 id="titulo-confirmacion">Turno reservado</h2>
+      <p class="cuando" id="confirmacion-cuando"></p>
+      <p id="confirmacion-servicio"></p>
+      <p>Tu código para cancelar es <span class="codigo" id="confirmacion-codigo"></span>. Guardalo: lo vas a necesitar si no podés venir.</p>
+      <p><a href="/">Reservar otro turno</a></p>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <details>
+        <summary>Cancelar un turno</summary>
+        <form id="form-cancelar" class="fila-cancelar">
+          <div class="campo">
+            <label for="codigo-cancelar">Código del turno</label>
+            <input id="codigo-cancelar" required autocomplete="off">
+          </div>
+          <button class="boton-secundario" type="submit">Cancelar turno</button>
+        </form>
+        <p class="mensaje" id="resultado-cancelar" role="status" hidden></p>
+      </details>
+      <a href="/panel.html">Entrar al panel del negocio</a>
+    </div>
+  </footer>
+
+  <script type="module" src="/js/reservar.js"></script>
+</body>
+</html>

@@ -6,9 +6,11 @@ Sistema de turnos para negocios locales (peluquerías, lubricentros, consultorio
 
 La regla central es que **dos turnos nunca se pisan**. Cada servicio tiene su duración, así que una coloración de 90 minutos bloquea todos los horarios que la superponen.
 
-Hecho con **Python, FastAPI, SQLAlchemy y PostgreSQL**, con login por **JWT**, tests con pytest y CI en GitHub Actions.
+Hecho con **Python, FastAPI, SQLAlchemy y PostgreSQL** en el backend y **HTML, CSS y JavaScript** sin frameworks en el frontend. Tiene login por **JWT**, tests con pytest y CI en GitHub Actions.
 
-> Estado: backend terminado. Próximo paso: la página web para reservar y el panel del dueño.
+| Reservar | Confirmación | Panel del dueño |
+|---|---|---|
+| ![Página para reservar: servicio, día, horario y datos](docs/reservar.png) | ![Turno reservado con código para cancelar](docs/confirmacion.png) | ![Panel con la agenda del día y los servicios](docs/panel.png) |
 
 ## Instalación
 
@@ -38,7 +40,9 @@ Levantar la API:
 uvicorn app.main:app --reload
 ```
 
-En `http://localhost:8000/docs` está la documentación interactiva. Para probar el panel, tocá **Authorize** y entrá con el usuario del dueño.
+- `http://localhost:8000` es la página para reservar.
+- `http://localhost:8000/panel.html` es el panel del dueño.
+- `http://localhost:8000/docs` es la documentación interactiva de la API. Para probar los endpoints del panel, tocá **Authorize** y entrá con el usuario del dueño.
 
 Ejemplo: ver los horarios libres de un lunes para el servicio 1 y reservar uno.
 
@@ -57,6 +61,7 @@ El `codigo` sirve para cancelar el turno sin tener cuenta: `DELETE /turnos/{codi
 
 | Método | Ruta | Quién | Qué hace |
 |---|---|---|---|
+| `GET` | `/info` | Cliente | Nombre y horario del negocio |
 | `GET` | `/servicios` | Cliente | Servicios activos, con duración y precio |
 | `GET` | `/disponibilidad?fecha=&servicio_id=` | Cliente | Horarios libres de ese día para ese servicio |
 | `POST` | `/turnos` | Cliente | Reserva un turno (409 si el horario no está libre) |
@@ -71,6 +76,7 @@ El `codigo` sirve para cancelar el turno sin tener cuenta: `DELETE /turnos/{codi
 
 | Variable | Obligatoria | Default | Descripción |
 |---|---|---|---|
+| `NOMBRE_NEGOCIO` | no | `Peluquería Centro` | Nombre que aparece en la página |
 | `DATABASE_URL` | no | `sqlite:///./turnos.db` | Conexión a la base (PostgreSQL en producción) |
 | `SECRET_KEY` | **sí, en producción** | clave de desarrollo | Clave con la que se firman los tokens JWT |
 | `HORA_APERTURA` | no | `9` | Hora a la que abre el negocio |
@@ -88,7 +94,7 @@ pip install -r requirements-dev.txt
 pytest
 ```
 
-Hay 30 tests: la lógica de horarios, los endpoints de clientes y el panel (login, token falso, token vencido). Usan una base en memoria y una "hora actual" fija, así dan siempre el mismo resultado.
+Hay 34 tests: la lógica de horarios, los endpoints de clientes, el panel (login, token falso, token vencido) y que la página web se sirva bien. Usan una base en memoria y una "hora actual" fija, así dan siempre el mismo resultado.
 
 ## Deploy
 
@@ -106,6 +112,7 @@ app/
   auth.py              contraseñas con bcrypt y tokens JWT
   routers/publico.py   endpoints de clientes
   routers/admin.py     login y panel del dueño
+  static/              la página web: index.html (reservar), panel.html, css/ y js/
 scripts/               datos de ejemplo, crear usuario, preparar la base
 tests/
 ```
@@ -117,5 +124,9 @@ tests/
 - **El cliente cancela con un código, sin crear cuenta.** Pedir registro para sacar un turno espanta clientes.
 - **Las contraseñas se guardan con bcrypt**, nunca en texto plano, y el panel usa tokens JWT con vencimiento.
 - **Los servicios se desactivan, no se borran**, para no perder el historial de turnos.
+- **La página web la sirve la misma API.** Se publica un solo servicio y no hace falta configurar CORS.
+- **JavaScript sin frameworks.** Para dos pantallas alcanza con `fetch` y módulos; se lee y se mantiene sin instalar nada.
+- **Las fechas se tratan como texto en el navegador.** La API devuelve la hora del negocio (`2027-01-04T10:30:00`); si se convirtiera con `new Date()`, un navegador en otra zona horaria mostraría otra hora.
+- **El código para cancelar tiene 6 letras y números sin 0, O, 1 ni I**, para que se pueda dictar por teléfono sin confusiones.
 
 Pendiente: si dos personas reservan el mismo horario en el mismo instante, las dos podrían pasar el chequeo. Para un negocio chico es poco probable. Se resuelve con una restricción en la base o un bloqueo de fila en PostgreSQL.

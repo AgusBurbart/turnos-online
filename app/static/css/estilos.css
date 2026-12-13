@@ -1,0 +1,544 @@
+/* Paleta: tierra colorada y verde de monte (Misiones). */
+:root {
+  --tierra: #a8341e;
+  --tierra-oscura: #84260f;
+  --monte: #16352b;
+  --yerba: #4f6f2a;
+  --hoja: #e4ece3;
+  --papel: #f5f7f4;
+  --gris: #5d6b64;
+  --linea: #c9d4cc;
+  --error: #9b1c1c;
+
+  --fuente: "Archivo", system-ui, sans-serif;
+  --radio: 10px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  accent-color: var(--tierra);
+  font-family: var(--fuente);
+  font-size: 106.25%; /* 17px */
+  line-height: 1.5;
+  color: var(--monte);
+  background: var(--papel);
+}
+
+body {
+  margin: 0;
+}
+
+a {
+  color: var(--tierra);
+}
+
+:focus-visible {
+  outline: 3px solid var(--tierra);
+  outline-offset: 2px;
+}
+
+.contenedor {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* ---------- Encabezado ---------- */
+
+.encabezado {
+  background: var(--monte);
+  color: var(--papel);
+  padding: 2.5rem 0 2rem;
+  border-bottom: 6px solid var(--tierra);
+}
+
+.encabezado h1 {
+  margin: 0;
+  font-stretch: 75%;
+  font-weight: 800;
+  font-size: clamp(2.4rem, 9vw, 3.6rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.encabezado p {
+  margin: 0.6rem 0 0;
+  color: var(--hoja);
+}
+
+.encabezado a {
+  color: var(--hoja);
+}
+
+/* ---------- Pasos de la reserva ---------- */
+
+main {
+  padding: 2rem 0 4rem;
+}
+
+.paso {
+  padding: 1.5rem 0 2rem;
+  border-top: 1px solid var(--linea);
+}
+
+.paso:first-child {
+  border-top: 0;
+}
+
+.paso h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin: 0 0 1rem;
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.paso h2 .numero {
+  font-stretch: 75%;
+  font-weight: 800;
+  font-size: 2rem;
+  color: var(--tierra);
+  line-height: 1;
+}
+
+.paso[aria-disabled="true"] {
+  opacity: 0.45;
+}
+
+.ayuda {
+  margin: 0 0 1rem;
+  color: var(--gris);
+}
+
+/* Servicios: cada opción es un radio grande con nombre, duración y precio */
+.servicios {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.servicio {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.1rem 1rem;
+  padding: 0.9rem 1rem;
+  border: 2px solid var(--linea);
+  border-radius: var(--radio);
+  background: #fff;
+  cursor: pointer;
+}
+
+.servicio input {
+  position: absolute;
+  opacity: 0;
+}
+
+.servicio .nombre {
+  font-weight: 700;
+}
+
+.servicio .precio {
+  grid-row: span 2;
+  align-self: center;
+  font-stretch: 75%;
+  font-weight: 700;
+  font-size: 1.4rem;
+}
+
+.servicio .duracion {
+  color: var(--gris);
+  font-size: 0.9rem;
+}
+
+.servicio:has(input:checked) {
+  border-color: var(--tierra);
+  box-shadow: inset 0 0 0 1px var(--tierra);
+}
+
+.servicio:has(input:focus-visible) {
+  outline: 3px solid var(--tierra);
+  outline-offset: 2px;
+}
+
+/* Días: una tira horizontal con los próximos días */
+.dias {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+  scroll-snap-type: x mandatory;
+}
+
+.dia {
+  flex: 0 0 4.4rem;
+  scroll-snap-align: start;
+  padding: 0.5rem 0.25rem;
+  border: 2px solid var(--linea);
+  border-radius: var(--radio);
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+}
+
+.dia .semana {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--gris);
+}
+
+.dia .numero-dia {
+  display: block;
+  font-stretch: 75%;
+  font-weight: 800;
+  font-size: 1.7rem;
+  line-height: 1.1;
+}
+
+.dia[aria-pressed="true"] {
+  border-color: var(--tierra);
+  background: var(--tierra);
+  color: #fff;
+}
+
+.dia[aria-pressed="true"] .semana {
+  color: #fff;
+}
+
+.dia:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Horarios: lo más visible de la página, números grandes y condensados */
+.franja + .franja {
+  margin-top: 1.25rem;
+}
+
+.franja h3 {
+  margin: 0 0 0.5rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--gris);
+}
+
+.horarios {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr));
+  gap: 0.5rem;
+}
+
+.horario {
+  padding: 0.55rem 0.25rem 0.45rem;
+  border: 2px solid var(--yerba);
+  border-radius: var(--radio);
+  background: var(--hoja);
+  color: var(--monte);
+  font: inherit;
+  font-stretch: 75%;
+  font-weight: 800;
+  font-size: 1.6rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.horario:hover {
+  background: #d3e0d1;
+}
+
+.horario[aria-pressed="true"] {
+  background: var(--monte);
+  border-color: var(--monte);
+  color: var(--papel);
+}
+
+/* ---------- Formularios ---------- */
+
+.campo {
+  display: grid;
+  gap: 0.3rem;
+  margin-bottom: 1rem;
+}
+
+.campo label {
+  font-weight: 600;
+}
+
+.campo input {
+  width: 100%;
+  min-width: 0;
+  padding: 0.7rem 0.8rem;
+  border: 2px solid var(--linea);
+  border-radius: var(--radio);
+  background: #fff;
+  font: inherit;
+  color: inherit;
+}
+
+.campo input:focus {
+  border-color: var(--monte);
+}
+
+.campo small {
+  color: var(--gris);
+}
+
+.boton {
+  display: inline-block;
+  padding: 0.8rem 1.4rem;
+  border: 0;
+  border-radius: var(--radio);
+  background: var(--tierra);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.boton:hover {
+  background: var(--tierra-oscura);
+}
+
+.boton:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.boton-secundario {
+  padding: 0.5rem 0.9rem;
+  border: 2px solid var(--monte);
+  border-radius: var(--radio);
+  background: transparent;
+  color: var(--monte);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.resumen {
+  margin: 0 0 1.25rem;
+  padding: 0.9rem 1rem;
+  border-left: 5px solid var(--tierra);
+  background: #fff;
+}
+
+.mensaje {
+  margin: 1rem 0 0;
+  padding: 0.8rem 1rem;
+  border-radius: var(--radio);
+}
+
+.mensaje.error {
+  background: #fbe9e7;
+  color: var(--error);
+}
+
+.vacio {
+  margin: 0;
+  padding: 1rem;
+  border: 2px dashed var(--linea);
+  border-radius: var(--radio);
+  color: var(--gris);
+}
+
+/* ---------- Confirmación ---------- */
+
+.confirmacion {
+  padding: 1.5rem;
+  border-radius: var(--radio);
+  background: var(--monte);
+  color: var(--papel);
+}
+
+.confirmacion h2 {
+  margin: 0 0 0.5rem;
+}
+
+.confirmacion .cuando {
+  white-space: pre-line;
+  margin: 0 0 1rem;
+  font-stretch: 75%;
+  font-weight: 800;
+  font-size: 2rem;
+  line-height: 1.1;
+}
+
+.confirmacion .codigo {
+  white-space: nowrap;
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #fff;
+}
+
+.confirmacion a {
+  color: var(--hoja);
+}
+
+/* ---------- Pie ---------- */
+
+.pie {
+  padding: 1.5rem 0 2.5rem;
+  border-top: 1px solid var(--linea);
+  color: var(--gris);
+  font-size: 0.9rem;
+}
+
+.pie details {
+  margin-bottom: 1rem;
+}
+
+.pie summary {
+  cursor: pointer;
+  color: var(--monte);
+  font-weight: 600;
+}
+
+.fila-cancelar {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  align-items: end;
+  margin-top: 0.75rem;
+}
+
+.fila-cancelar .campo {
+  margin: 0;
+  flex: 1 1 12rem;
+}
+
+/* ---------- Panel del dueño ---------- */
+
+.barra-fecha {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.barra-fecha input {
+  padding: 0.5rem 0.6rem;
+  border: 2px solid var(--linea);
+  border-radius: var(--radio);
+  font: inherit;
+}
+
+.agenda {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.agenda li {
+  display: grid;
+  grid-template-columns: 5.2rem 1fr;
+  gap: 0 1rem;
+  padding: 0.9rem 0;
+  border-top: 1px solid var(--linea);
+}
+
+.agenda .hora {
+  grid-row: span 3;
+  font-stretch: 75%;
+  font-weight: 800;
+  font-size: 1.7rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.agenda .hora small {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--gris);
+}
+
+.agenda .cliente {
+  font-weight: 700;
+}
+
+.agenda .detalle {
+  color: var(--gris);
+}
+
+.agenda .cancelado {
+  opacity: 0.5;
+  text-decoration: line-through;
+}
+
+.tabla-servicios {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabla-servicios th,
+.tabla-servicios td {
+  padding: 0.6rem 0.4rem;
+  border-bottom: 1px solid var(--linea);
+  text-align: left;
+}
+
+.tabla-servicios th {
+  font-size: 0.9rem;
+  color: var(--gris);
+  font-weight: 600;
+}
+
+.tabla-servicios td.numero {
+  font-variant-numeric: tabular-nums;
+}
+
+.form-servicio {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 0.6rem;
+  align-items: end;
+  margin-top: 1rem;
+}
+
+.form-servicio .campo {
+  margin: 0;
+  min-width: 0;
+}
+
+.form-servicio .boton {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+
+@media (max-width: 30rem) {
+  .form-servicio {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .form-servicio .campo:first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.solo-lector {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+  }
+}

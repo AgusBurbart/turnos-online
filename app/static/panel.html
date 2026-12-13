@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel del negocio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%2316352b%27/%3E%3Crect x=%276%27 y=%2722%27 width=%2720%27 height=%274%27 fill=%27%23a8341e%27/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body>
+  <header class="encabezado">
+    <div class="contenedor">
+      <h1 id="nombre-negocio">Panel del negocio</h1>
+      <p><a href="/">Ver la página de reservas</a></p>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <section id="seccion-login" class="paso" aria-labelledby="titulo-login">
+      <h2 id="titulo-login">Entrar</h2>
+      <form id="form-login">
+        <div class="campo">
+          <label for="usuario">Usuario</label>
+          <input id="usuario" name="username" autocomplete="username" required>
+        </div>
+        <div class="campo">
+          <label for="password">Contraseña</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" required>
+        </div>
+        <button class="boton" type="submit">Entrar</button>
+        <p class="mensaje error" id="error-login" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <div id="panel" hidden>
+      <section class="paso" aria-labelledby="titulo-agenda">
+        <h2 id="titulo-agenda">Agenda</h2>
+        <div class="barra-fecha">
+          <button class="boton-secundario" type="button" id="dia-anterior" aria-label="Día anterior">‹</button>
+          <label class="solo-lector" for="fecha-agenda">Fecha</label>
+          <input type="date" id="fecha-agenda">
+          <button class="boton-secundario" type="button" id="dia-siguiente" aria-label="Día siguiente">›</button>
+        </div>
+        <p class="ayuda" id="titulo-dia"></p>
+        <ul class="agenda" id="agenda" aria-live="polite"></ul>
+      </section>
+
+      <section class="paso" aria-labelledby="titulo-servicios">
+        <h2 id="titulo-servicios">Servicios</h2>
+        <table class="tabla-servicios">
+          <thead>
+            <tr><th scope="col">Servicio</th><th scope="col">Duración</th><th scope="col">Precio</th><th scope="col">Se puede reservar</th></tr>
+          </thead>
+          <tbody id="tabla-servicios"></tbody>
+        </table>
+
+        <form id="form-servicio" class="form-servicio">
+          <div class="campo">
+            <label for="servicio-nombre">Nuevo servicio</label>
+            <input id="servicio-nombre" required minlength="3" maxlength="80" placeholder="Ej: Corte infantil">
+          </div>
+          <div class="campo">
+            <label for="servicio-duracion">Minutos</label>
+            <input id="servicio-duracion" type="number" min="10" max="480" step="5" required value="30">
+          </div>
+          <div class="campo">
+            <label for="servicio-precio">Precio ($)</label>
+            <input id="servicio-precio" type="number" min="0" step="100" required>
+          </div>
+          <button class="boton" type="submit">Agregar servicio</button>
+        </form>
+        <p class="mensaje error" id="error-servicio" role="alert" hidden></p>
+      </section>
+
+      <p><button class="boton-secundario" type="button" id="salir">Salir</button></p>
+    </div>
+  </main>
+
+  <script type="module" src="/js/panel.js"></script>
+</body>
+</html>
