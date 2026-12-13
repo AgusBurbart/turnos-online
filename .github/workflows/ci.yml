@@ -1,0 +1,39 @@
+# Corre el linter y los tests en cada push y pull request,
+# y verifica que la imagen de Docker arranque.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt -r requirements-dev.txt
+      - name: Revisar estilo (ruff)
+        run: |
+          ruff check .
+          ruff format --check .
+      - name: Correr tests
+        run: pytest -v
+
+  docker:
+    runs-on: ubuntu-latest
+    needs: tests
+    steps:
+      - uses: actions/checkout@v4
+      - name: Construir imagen
+        run: docker build -t turnos-online .
+      - name: Probar que la API responde
+        run: |
+          docker run -d -p 8000:8000 --name api turnos-online
+          sleep 5
+          curl --fail http://localhost:8000/salud
